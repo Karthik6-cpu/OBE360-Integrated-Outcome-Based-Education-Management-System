@@ -25,6 +25,9 @@ function app_url(string $path = ''): string
  */
 function redirect(string $path): never
 {
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
     $target = preg_match('#^https?://#i', $path) ? $path : app_url($path);
     header('Location: ' . $target, true, 302);
     exit;

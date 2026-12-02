@@ -48,6 +48,14 @@ function attempt_login(string $identifier, string $password): array
         return ['ok' => false, 'error' => 'Username/email and password are required.'];
     }
 
+    // Per-identifier session throttling (5 failed attempts -> 60s temporary cooldown)
+    $throttleKey = strtolower($trimmedId);
+    $attempts    = $_SESSION['login_attempts'][$throttleKey] ?? ['count' => 0, 'until' => 0];
+    if (($attempts['until'] ?? 0) > time()) {
+        $wait = max(1, (int) $attempts['until'] - time());
+        return ['ok' => false, 'error' => "Too many failed sign-in attempts. Please wait {$wait} seconds and try again."];
+    }
+
     $pdo  = db();
     $stmt = $pdo->prepare(
         'SELECT id, full_name, email, username, password_hash, role, department, roll_number, employee_id, semester, is_active
@@ -63,6 +71,12 @@ function attempt_login(string $identifier, string $password): array
     $user = $stmt->fetch();
 
     if (!$user || !password_verify($password, (string) $user['password_hash'])) {
+        $attempts['count'] = (int) ($attempts['count'] ?? 0) + 1;
+        if ($attempts['count'] >= 5) {
+            $attempts['until'] = time() + 60;
+            $attempts['count'] = 0;
+        }
+        $_SESSION['login_attempts'][$throttleKey] = $attempts;
         audit_log(
             'USER_LOGIN_FAILED',
             'users',
@@ -75,6 +89,8 @@ function attempt_login(string $identifier, string $password): array
         );
         return ['ok' => false, 'error' => 'Invalid username/email or password.'];
     }
+
+    unset($_SESSION['login_attempts'][$throttleKey]);
 
     if ((int) $user['is_active'] !== 1) {
         audit_log(

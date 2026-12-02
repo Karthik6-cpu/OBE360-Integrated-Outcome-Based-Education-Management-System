@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 require_once __DIR__ . '/functions.php';
@@ -24,16 +24,16 @@ function seed_demo_data(PDO $pdo): array
         // 1. Demo Users (1 HOD, 1 Admin, 1 Exam Cell, 2 Faculty, 5 Students)
         // --------------------------------------------------------------------
         $demoUsers = [
-            ['Dr. Rajeshwari Menon', 'hod.cse@obe360.edu',     'hod_cs',    'Hod@2026!',     'hod',       'Computer Science & Engineering', null,      'EMP-HOD-01', null],
+            ['Dr. Rajeshwari Menon', 'hod.cse@obe360.edu',     'hod_cs',    'Hod@2026!',     'hod',       'Computer Applications', null,      'EMP-HOD-01', null],
             ['Arjun Deshmukh',       'admin@obe360.edu',       'admin',     'Admin@2026!',   'admin',     'Administration',                 null,      'EMP-ADM-01', null],
             ['Prof. Arvind Kulkarni','examcell@obe360.edu',    'exam_cell', 'Exam@2026!',    'exam_cell', 'Examination Cell',               null,      'EMP-EXM-01', null],
-            ['Dr. Priya Sharma',     'priya.sharma@obe360.edu','fac_sharma','Faculty@2026!', 'faculty',   'Computer Science & Engineering', null,      'EMP-FAC-01', null],
-            ['Prof. Vikram Nair',    'vikram.nair@obe360.edu', 'fac_nair',  'Faculty@2026!', 'faculty',   'Computer Science & Engineering', null,      'EMP-FAC-02', null],
-            ['Aarav Patel',          '23cs101@obe360.edu',     'stu_101',   'Student@2026!', 'student',   'Computer Science & Engineering', '23CS101', null,         4],
-            ['Diya Krishnan',        '23cs102@obe360.edu',     'stu_102',   'Student@2026!', 'student',   'Computer Science & Engineering', '23CS102', null,         4],
-            ['Rohan Verma',          '23cs103@obe360.edu',     'stu_103',   'Student@2026!', 'student',   'Computer Science & Engineering', '23CS103', null,         4],
-            ['Sneha Iyer',           '23cs104@obe360.edu',     'stu_104',   'Student@2026!', 'student',   'Computer Science & Engineering', '23CS104', null,         4],
-            ['Kabir Malhotra',       '23cs105@obe360.edu',     'stu_105',   'Student@2026!', 'student',   'Computer Science & Engineering', '23CS105', null,         4],
+            ['Dr. Priya Sharma',     'priya.sharma@obe360.edu','fac_sharma','Faculty@2026!', 'faculty',   'Computer Applications', null,      'EMP-FAC-01', null],
+            ['Prof. Vikram Nair',    'vikram.nair@obe360.edu', 'fac_nair',  'Faculty@2026!', 'faculty',   'Computer Applications', null,      'EMP-FAC-02', null],
+            ['Aarav Patel',          '23cs101@obe360.edu',     'stu_101',   'Student@2026!', 'student',   'Computer Applications', '23CS101', null,         4],
+            ['Diya Krishnan',        '23cs102@obe360.edu',     'stu_102',   'Student@2026!', 'student',   'Computer Applications', '23CS102', null,         4],
+            ['Rohan Verma',          '23cs103@obe360.edu',     'stu_103',   'Student@2026!', 'student',   'Computer Applications', '23CS103', null,         4],
+            ['Sneha Iyer',           '23cs104@obe360.edu',     'stu_104',   'Student@2026!', 'student',   'Computer Applications', '23CS104', null,         4],
+            ['Kabir Malhotra',       '23cs105@obe360.edu',     'stu_105',   'Student@2026!', 'student',   'Computer Applications', '23CS105', null,         4],
         ];
 
         $userIds = [];
@@ -164,7 +164,7 @@ function seed_demo_data(PDO $pdo): array
 
         $cStmt  = $pdo->prepare(
             "INSERT INTO courses (course_code, course_name, department, semester, credits, academic_year, faculty_id, co_target_pct, student_pass_threshold_pct, direct_weight_pct, indirect_weight_pct, level_3_min_pct, level_2_min_pct, level_1_min_pct, is_active)
-             VALUES (?, ?, 'Computer Science & Engineering', 4, 4, '2026-27', ?, 60.00, 50.00, 80.00, 20.00, 70.00, 60.00, 50.00, 1)"
+             VALUES (?, ?, 'Computer Applications', 4, 4, '2026-27', ?, 60.00, 50.00, 80.00, 20.00, 70.00, 60.00, 50.00, 1)"
         );
         $unStmt = $pdo->prepare('INSERT INTO course_units (course_id, unit_number, unit_title, description) VALUES (?, ?, ?, ?)');
         $coStmt = $pdo->prepare('INSERT INTO course_outcomes (course_id, unit_id, co_code, description, bloom_level, target_attainment_pct, is_active) VALUES (?, ?, ?, ?, ?, ?, 1)');
@@ -232,14 +232,14 @@ function seed_demo_data(PDO $pdo): array
         // --------------------------------------------------------------------
         $questions = [
             // --- CS301 Data Structures (18 questions: 9 exam, 9 practice) ---
-            ['CS301', 1, 'CO1', 'mcq', 'exam',     'L2', 'easy',   2.00, 'Which asymptotic notation represents a tight bound on the running time of an algorithm?', 'Big-O (O)', 'Big-Omega (Ω)', 'Big-Theta (Θ)', 'Little-o (o)', 'C', 'Big-Theta bounds both upper and lower growth rates tightly.', null, 'C - Big-Theta (Θ)'],
+            ['CS301', 1, 'CO1', 'mcq', 'exam',     'L2', 'easy',   2.00, 'Which asymptotic notation represents a tight bound on the running time of an algorithm?', 'Big-O (O)', 'Big-Omega (Î©)', 'Big-Theta (Î˜)', 'Little-o (o)', 'C', 'Big-Theta bounds both upper and lower growth rates tightly.', null, 'C - Big-Theta (Î˜)'],
             ['CS301', 1, 'CO1', 'mcq', 'exam',     'L4', 'medium', 2.00, 'What is the worst-case time complexity of binary search on a sorted array of n elements?', 'O(1)', 'O(log n)', 'O(n)', 'O(n log n)', 'B', 'Each comparison halves the remaining search space.', null, 'B - O(log n)'],
             ['CS301', 2, 'CO2', 'mcq', 'exam',     'L2', 'easy',   2.00, 'Which data structure strictly follows Last-In-First-Out (LIFO) order?', 'Queue', 'Stack', 'Circular Buffer', 'Binary Heap', 'B', 'Push and pop occur at the top of the stack.', null, 'B - Stack'],
             ['CS301', 2, 'CO2', 'mcq', 'exam',     'L3', 'medium', 2.00, 'In a circular array queue of capacity N using one empty slot convention, when is the queue full?', '(rear + 1) % N == front', 'rear == front', 'rear == N - 1', 'front == -1', 'A', 'Advancing rear wraps around to meet front when one slot separates full from empty.', null, 'A - (rear + 1) % N == front'],
             ['CS301', 3, 'CO3', 'mcq', 'exam',     'L3', 'medium', 2.00, 'Which traversal of a Binary Search Tree yields keys in ascending sorted order?', 'Preorder', 'Inorder', 'Postorder', 'Level-order', 'B', 'Inorder visits Left, Root, Right.', null, 'B - Inorder'],
             ['CS301', 4, 'CO4', 'mcq', 'exam',     'L3', 'medium', 2.00, 'Which data structure is primarily used to implement Breadth-First Search (BFS) on a graph?', 'Stack', 'Queue', 'Priority Queue', 'Disjoint Set', 'B', 'BFS explores vertices level-by-level using FIFO queue.', null, 'B - Queue'],
             ['CS301', 5, 'CO5', 'mcq', 'exam',     'L4', 'hard',   2.00, 'Which sorting algorithm guarantees O(n log n) time complexity in the worst case without extra O(n) auxiliary array?', 'Merge Sort', 'Quick Sort', 'Heap Sort', 'Insertion Sort', 'C', 'Heap Sort runs in-place in O(n log n) worst-case time.', null, 'C - Heap Sort'],
-            ['CS301', 1, 'CO1', 'descriptive', 'exam', 'L4', 'medium', 8.00, 'Analyze the time complexity of recursive Merge Sort using a recurrence relation and the Master Theorem.', null, null, null, null, null, null, 'Write T(n) = 2T(n/2) + cn and match Case 2 of Master Theorem.', 'T(n) = 2T(n/2) + Θ(n), a=2, b=2, log_b(a)=1, Case 2 gives Θ(n log n).'],
+            ['CS301', 1, 'CO1', 'descriptive', 'exam', 'L4', 'medium', 8.00, 'Analyze the time complexity of recursive Merge Sort using a recurrence relation and the Master Theorem.', null, null, null, null, null, null, 'Write T(n) = 2T(n/2) + cn and match Case 2 of Master Theorem.', 'T(n) = 2T(n/2) + Î˜(n), a=2, b=2, log_b(a)=1, Case 2 gives Î˜(n log n).'],
             ['CS301', 3, 'CO3', 'descriptive', 'exam', 'L3', 'hard',   8.00, 'Construct an AVL tree by inserting keys 30, 20, 40, 10, 25, 5 in sequence and show every rotation.', null, null, null, null, null, null, 'Track balance factors after each insertion and perform LL rotation at 30.', 'Final AVL root is 20 with left subtree (10->5) and right subtree (30->25,40) after LL rotation.'],
             // Practice pool CS301
             ['CS301', 1, 'CO1', 'mcq', 'practice', 'L1', 'easy',   1.00, 'What is the space complexity of iterative linear search on an array of n integers?', 'O(1)', 'O(log n)', 'O(n)', 'O(n^2)', 'A', 'Only loop index variables of constant size are used.', null, null],
@@ -266,7 +266,7 @@ function seed_demo_data(PDO $pdo): array
             ['CS302', 1, 'CO1', 'mcq', 'practice', 'L2', 'easy',   1.00, 'A weak entity set in an ER model is identified by:', 'Its own primary key alone', 'A partial key combined with its identifying owner entity key', 'A foreign key to all tables', 'A derived attribute', 'B', 'Weak entities rely on owner entities through identifying relationships.', null, null],
             ['CS302', 2, 'CO2', 'mcq', 'practice', 'L3', 'medium', 2.00, 'Which SQL command removes all rows from a table without logging individual row deletions in most DBMS?', 'DELETE', 'DROP', 'TRUNCATE', 'REMOVE', 'C', 'TRUNCATE deallocates table data pages while preserving table structure.', null, null],
             ['CS302', 2, 'CO2', 'mcq', 'practice', 'L3', 'medium', 2.00, 'Which JOIN returns all rows from the left table and matched rows from the right table?', 'INNER JOIN', 'LEFT OUTER JOIN', 'RIGHT OUTER JOIN', 'CROSS JOIN', 'B', 'LEFT OUTER JOIN retains unmatched left-side tuples with NULLs.', null, null],
-            ['CS302', 3, 'CO3', 'mcq', 'practice', 'L4', 'medium', 2.00, 'Decomposition of R into R1 and R2 is lossless-join if R1 ∩ R2 is a superkey of:', 'Neither R1 nor R2', 'At least one of R1 or R2', 'Both R1 and R2', 'An external relation', 'B', 'Heath theorem requires common attributes to functionally determine R1 or R2.', null, null],
+            ['CS302', 3, 'CO3', 'mcq', 'practice', 'L4', 'medium', 2.00, 'Decomposition of R into R1 and R2 is lossless-join if R1 âˆ© R2 is a superkey of:', 'Neither R1 nor R2', 'At least one of R1 or R2', 'Both R1 and R2', 'An external relation', 'B', 'Heath theorem requires common attributes to functionally determine R1 or R2.', null, null],
             ['CS302', 4, 'CO4', 'mcq', 'practice', 'L2', 'easy',   1.00, 'Dirty read occurs when a transaction reads data written by:', 'A committed transaction', 'An uncommitted concurrent transaction', 'A read-only query', 'A checkpoint process', 'B', 'Reading uncommitted data risks inconsistency if the writer aborts.', null, null],
             ['CS302', 5, 'CO5', 'mcq', 'practice', 'L5', 'hard',   2.00, 'Why are B+ Trees preferred over hash indexes for range queries like WHERE salary BETWEEN 40000 AND 70000?', 'Hash indexes cannot index integers', 'B+ Tree leaf nodes are linked in sorted order', 'Hash indexes require O(n) lookup', 'B+ Trees avoid disk I/O completely', 'B', 'Sequential leaf pointers make range scans efficient in B+ Trees.', null, null],
             ['CS302', 1, 'CO1', 'descriptive', 'practice', 'L3', 'medium', 5.00, 'Explain the steps to convert a many-to-many (M:N) ER relationship into relational tables.', null, null, null, null, null, null, 'Step 1: Create junction table. Step 2: Include primary keys of both entities as composite PK + FKs.', null],

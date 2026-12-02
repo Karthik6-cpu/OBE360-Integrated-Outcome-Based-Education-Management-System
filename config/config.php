@@ -14,7 +14,7 @@ if (!defined('OBE360_ROOT')) {
 define('APP_NAME', 'OBE360');
 define('APP_FULL_NAME', 'Outcome-Based Education & Academic Intelligence Platform');
 define('APP_VERSION', '1.0.0');
-define('APP_INSTITUTION', 'Department of Computer Science & Engineering');
+define('APP_INSTITUTION', 'Department of Computer Applications');
 
 define('ENV_FILE_PATH', OBE360_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'env.local.php');
 define('DOTENV_FILE_PATH', OBE360_ROOT . DIRECTORY_SEPARATOR . '.env');

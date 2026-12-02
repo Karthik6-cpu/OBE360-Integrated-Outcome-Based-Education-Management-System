@@ -2,7 +2,6 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
-require_once __DIR__ . '/includes/rate_limiter.php';
 
 if (!is_file(INSTALL_LOCK_PATH) || !Database::isConfigured()) {
     redirect('setup.php');
@@ -20,34 +19,20 @@ $identifier = '';
 $flashes    = get_flashes();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $submittedCsrf = (string) ($_POST['_csrf_token'] ?? '');
-    if (isset($_SESSION['_csrf_token']) && $submittedCsrf !== '' && !hash_equals((string) $_SESSION['_csrf_token'], $submittedCsrf)) {
-        $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
-        $error = 'Your login session expired. Please try signing in again.';
-    } else {
-        $identifier = trim((string) ($_POST['identifier'] ?? ''));
-        $password   = (string) ($_POST['password'] ?? '');
+    require_csrf(false);
 
-        $rl = login_rate_limit_check($identifier);
-        if (!$rl['allowed']) {
-            http_response_code(429);
-            header('Retry-After: ' . $rl['retry_after']);
-            $mins = (int) ceil($rl['retry_after'] / 60);
-            $error = "Too many failed login attempts. Please try again in {$mins} minute(s).";
-        } else {
-            try {
-                $result = attempt_login($identifier, $password);
-                if ($result['ok'] && isset($result['user'])) {
-                    login_rate_limit_clear($identifier);
-                    redirect(role_dashboard_path((string) $result['user']['role']));
-                }
-                login_rate_limit_record_failure($identifier);
-                $error = $result['error'] ?? 'Authentication failed.';
-            } catch (Throwable $e) {
-                error_log('[OBE360 Login Error] ' . $e->getMessage());
-                $error = 'Authentication service is temporarily unavailable. Please verify database connectivity.';
-            }
+    $identifier = trim((string) ($_POST['identifier'] ?? ''));
+    $password   = (string) ($_POST['password'] ?? '');
+
+    try {
+        $result = attempt_login($identifier, $password);
+        if ($result['ok'] && isset($result['user'])) {
+            redirect(role_dashboard_path((string) $result['user']['role']));
         }
+        $error = $result['error'] ?? 'Authentication failed.';
+    } catch (Throwable $e) {
+        error_log('[OBE360 Login Error] ' . $e->getMessage());
+        $error = 'Authentication service is temporarily unavailable. Please verify database connectivity.';
     }
 }
 ?>
@@ -95,11 +80,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label class="obe-label" for="password">Password</label>
                     <div class="obe-input-group">
                         <input class="obe-input" id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" style="padding-right:58px;">
-                        <button class="obe-toggle-pw" type="button" data-toggle-password="password">Show</button>
+                        <button class="obe-toggle-pw" type="button" data-toggle-password="password" aria-label="Toggle password visibility" title="Show/Hide password">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
                     </div>
+                    <p id="caps-lock-warning" class="obe-alert obe-alert--warn" style="display:none;margin-top:8px;padding:6px 10px;font-size:12px;" role="status">Caps Lock is on.</p>
                 </div>
-                <button class="obe-btn obe-btn--full" type="submit">Sign In</button>
+                <p id="login-client-error" class="obe-alert obe-alert--err" style="display:none;" role="alert"></p>
+                <button class="obe-btn obe-btn--full" type="submit" id="login-submit-btn">Sign In</button>
             </form>
+            <script>
+            (function () {
+                var form = document.querySelector('form[action*="login.php"]');
+                var idInput = document.getElementById('identifier');
+                var pwInput = document.getElementById('password');
+                var capsEl = document.getElementById('caps-lock-warning');
+                var errEl = document.getElementById('login-client-error');
+                var btn = document.getElementById('login-submit-btn');
+                if (pwInput && capsEl) {
+                    var checkCaps = function (e) {
+                        if (e.getModifierState) {
+                            capsEl.style.display = e.getModifierState('CapsLock') ? 'block' : 'none';
+                        }
+                    };
+                    pwInput.addEventListener('keydown', checkCaps);
+                    pwInput.addEventListener('keyup', checkCaps);
+                }
+                if (form && idInput && pwInput && errEl && btn) {
+                    form.addEventListener('submit', function (e) {
+                        if (idInput.value.trim() === '' || pwInput.value === '') {
+                            e.preventDefault();
+                            e.stopImmediatePropagation();
+                            errEl.textContent = 'Username/email and password are required.';
+                            errEl.style.display = 'block';
+                            btn.disabled = false;
+                            btn.textContent = 'Sign In';
+                            return false;
+                        }
+                        errEl.style.display = 'none';
+                        btn.textContent = 'Signing in...';
+                    }, true);
+                }
+            })();
+            </script>
         </section>
         <footer class="obe-card-footer">
             <span><?= e(APP_INSTITUTION) ?></span>
