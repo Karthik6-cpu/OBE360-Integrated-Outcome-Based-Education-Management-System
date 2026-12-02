@@ -1,0 +1,6 @@
+{
+  "status": "healthy",
+  "service": "obe360",
+  "health_endpoint": "/health.php",
+  "version": "1.0.0"
+}
