@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/rate_limiter.php';
 
 if (!is_file(INSTALL_LOCK_PATH) || !Database::isConfigured()) {
     redirect('setup.php');
@@ -24,15 +25,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifier = trim((string) ($_POST['identifier'] ?? ''));
     $password   = (string) ($_POST['password'] ?? '');
 
-    try {
-        $result = attempt_login($identifier, $password);
-        if ($result['ok'] && isset($result['user'])) {
-            redirect(role_dashboard_path((string) $result['user']['role']));
+    $rl = login_rate_limit_check($identifier);
+    if (!$rl['allowed']) {
+        http_response_code(429);
+        header('Retry-After: ' . $rl['retry_after']);
+        $mins = (int) ceil($rl['retry_after'] / 60);
+        $error = "Too many failed login attempts. Please try again in {$mins} minute(s).";
+    } else {
+        try {
+            $result = attempt_login($identifier, $password);
+            if ($result['ok'] && isset($result['user'])) {
+                login_rate_limit_clear($identifier);
+                redirect(role_dashboard_path((string) $result['user']['role']));
+            }
+            login_rate_limit_record_failure($identifier);
+            $error = $result['error'] ?? 'Authentication failed.';
+        } catch (Throwable $e) {
+            error_log('[OBE360 Login Error] ' . $e->getMessage());
+            $error = 'Authentication service is temporarily unavailable. Please verify database connectivity.';
         }
-        $error = $result['error'] ?? 'Authentication failed.';
-    } catch (Throwable $e) {
-        error_log('[OBE360 Login Error] ' . $e->getMessage());
-        $error = 'Authentication service is temporarily unavailable. Please verify database connectivity.';
     }
 }
 ?>
