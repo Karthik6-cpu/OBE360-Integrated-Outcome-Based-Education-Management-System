@@ -1,0 +1,3 @@
+unit_number,co_code,question_type,pool_type,bloom_level,difficulty,marks,question_text,option_a,option_b,option_c,option_d,correct_option,explanation,descriptive_hints,answer_key
+1,CO1,mcq,practice,L2,easy,1.00,"Which asymptotic notation denotes an upper bound on running time?",Big-Omega,Big-O,Big-Theta,Small-omega,B,"Big-O describes the asymptotic upper bound of growth.",,,"B - Big-O"
+4,CO4,descriptive,exam,L4,medium,8.00,"Trace Dijkstra shortest path algorithm on a 5-vertex weighted directed graph and explain its time complexity.",,,,,"","","Step 1: Initialize source distance 0 and priority queue. Step 2: Relax edges greedily.","O((V+E) log V) using binary min-heap."

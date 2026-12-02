@@ -1,0 +1,57 @@
+/* OBE360 Responsive Breakpoints */
+
+@media (max-width: 1100px) {
+    .col-8,
+    .col-7,
+    .col-6,
+    .col-5,
+    .col-4 {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 900px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        width: var(--obe-sidebar-w) !important;
+    }
+
+    body.sidebar-mobile-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-mobile-open .mobile-backdrop {
+        display: block;
+    }
+
+    .app-main,
+    body.sidebar-collapsed .app-main {
+        margin-left: 0;
+    }
+
+    .topbar-search {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-topbar {
+        padding: 0 14px;
+    }
+
+    .app-content {
+        padding: 16px 14px;
+    }
+
+    .profile-meta {
+        display: none;
+    }
+
+    .obe-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}

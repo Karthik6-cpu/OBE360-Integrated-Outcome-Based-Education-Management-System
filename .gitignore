@@ -1,0 +1,7 @@
+config/env.local.php
+config/.installed.lock
+uploads/evidence/*
+!uploads/evidence/.htaccess
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,67 @@
+/* OBE360 Design Tokens */
+:root {
+    /* Brand & Palette */
+    --obe-navy: #0F172A;
+    --obe-navy-900: #0B1222;
+    --obe-navy-800: #1E293B;
+    --obe-indigo: #3730A3;
+    --obe-indigo-600: #4F46E5;
+    --obe-indigo-hover: #312E81;
+    --obe-indigo-soft: #EEF2FF;
+    --obe-indigo-ring: rgba(79, 70, 229, 0.14);
+    --obe-teal: #0D9488;
+    --obe-teal-soft: #F0FDFA;
+
+    /* Semantic Status Colors */
+    --obe-emerald: #059669;
+    --obe-emerald-soft: #ECFDF5;
+    --obe-emerald-border: #A7F3D0;
+    --obe-amber: #D97706;
+    --obe-amber-soft: #FFFBEB;
+    --obe-amber-border: #FDE68A;
+    --obe-rose: #DC2626;
+    --obe-rose-soft: #FEF2F2;
+    --obe-rose-border: #FECACA;
+    --obe-blue: #2563EB;
+    --obe-blue-soft: #EFF6FF;
+    --obe-blue-border: #BFDBFE;
+
+    /* Surfaces & Neutrals */
+    --obe-bg: #F8FAFC;
+    --obe-bg-muted: #F1F5F9;
+    --obe-surface: #FFFFFF;
+    --obe-surface-alt: #F8FAFC;
+    --obe-border: #E2E8F0;
+    --obe-border-strong: #CBD5E1;
+    --obe-text: #1E293B;
+    --obe-text-strong: #0F172A;
+    --obe-muted: #64748B;
+    --obe-subtle: #94A3B8;
+
+    /* Typography */
+    --obe-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --obe-font-mono: 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+
+    /* Spacing & Layout */
+    --obe-sidebar-w: 256px;
+    --obe-sidebar-collapsed-w: 72px;
+    --obe-topbar-h: 64px;
+    --obe-content-max: 1400px;
+
+    /* Radii & Shadows */
+    --obe-radius-sm: 6px;
+    --obe-radius: 10px;
+    --obe-radius-lg: 12px;
+    --obe-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --obe-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --obe-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --obe-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+
+    /* Transitions & Z-Index */
+    --obe-ease: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    --z-sidebar: 40;
+    --z-topbar: 30;
+    --z-dropdown: 50;
+    --z-modal: 70;
+    --z-toast: 80;
+}
