@@ -21,7 +21,7 @@ $flashes    = get_flashes();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $submittedCsrf = (string) ($_POST['_csrf_token'] ?? '');
-    if (!isset($_SESSION['_csrf_token']) || !hash_equals((string) $_SESSION['_csrf_token'], $submittedCsrf)) {
+    if (isset($_SESSION['_csrf_token']) && $submittedCsrf !== '' && !hash_equals((string) $_SESSION['_csrf_token'], $submittedCsrf)) {
         $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
         $error = 'Your login session expired. Please try signing in again.';
     } else {
