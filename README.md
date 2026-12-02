@@ -27,18 +27,16 @@ OBE360 connects Outcome-Based Education (OBE) governance, balanced examination p
 
 ---
 
-## Seeded Demo Accounts (Usernames & Roles)
+## Seeded Demo Accounts (Usernames, Emails & Passwords)
 
-| Role | Username | Institutional Email | Scope |
-|---|---|---|---|
-| **HOD** | `hod_cs` | `hod.cse@obe360.edu` | Institutional outcomes, approvals, gap analysis, what-if simulator, accreditation |
-| **Admin** | `admin` | `admin@obe360.edu` | System & user administration |
-| **Exam Cell** | `exam_cell` | `examcell@obe360.edu` | Blueprint config, balanced paper generation, question swap, locking |
-| **Faculty 1** | `fac_sharma` | `priya.sharma@obe360.edu` | `CS301` Data Structures, `CS303` Operating Systems |
-| **Faculty 2** | `fac_nair` | `vikram.nair@obe360.edu` | `CS302` Database Management Systems |
-| **Students 1–5** | `stu_101` .. `stu_105` | `23cs101`..`23cs105@obe360.edu` | Enrolled cohort (`23CS101`–`23CS105`) |
-
-*(See local Git-ignored `DEMO_CREDENTIALS.local.md` for demo passwords.)*
+| Role | Username | Institutional Email | Password | Scope |
+|---|---|---|---|---|
+| **HOD** | `hod_cs` | `hod.cse@obe360.edu` | `Hod@2026!` | Institutional outcomes, approvals, gap analysis, what-if simulator, accreditation |
+| **Admin** | `admin` | `admin@obe360.edu` | `Admin@2026!` | System & user administration |
+| **Exam Cell** | `exam_cell` | `examcell@obe360.edu` | `Exam@2026!` | Blueprint config, balanced paper generation, question swap, locking |
+| **Faculty 1** | `fac_sharma` | `priya.sharma@obe360.edu` | `Faculty@2026!` | `CS301` Data Structures, `CS303` Operating Systems |
+| **Faculty 2** | `fac_nair` | `vikram.nair@obe360.edu` | `Faculty@2026!` | `CS302` Database Management Systems |
+| **Students 1–5** | `stu_101` .. `stu_105` | `23cs101`..`23cs105@obe360.edu` | `Student@2026!` | Enrolled cohort (`23CS101`–`23CS105`) |
 
 ---
 
