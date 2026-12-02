@@ -20,29 +20,33 @@ $identifier = '';
 $flashes    = get_flashes();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    require_csrf(false);
-
-    $identifier = trim((string) ($_POST['identifier'] ?? ''));
-    $password   = (string) ($_POST['password'] ?? '');
-
-    $rl = login_rate_limit_check($identifier);
-    if (!$rl['allowed']) {
-        http_response_code(429);
-        header('Retry-After: ' . $rl['retry_after']);
-        $mins = (int) ceil($rl['retry_after'] / 60);
-        $error = "Too many failed login attempts. Please try again in {$mins} minute(s).";
+    $submittedCsrf = (string) ($_POST['_csrf_token'] ?? '');
+    if (!isset($_SESSION['_csrf_token']) || !hash_equals((string) $_SESSION['_csrf_token'], $submittedCsrf)) {
+        $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
+        $error = 'Your login session expired. Please try signing in again.';
     } else {
-        try {
-            $result = attempt_login($identifier, $password);
-            if ($result['ok'] && isset($result['user'])) {
-                login_rate_limit_clear($identifier);
-                redirect(role_dashboard_path((string) $result['user']['role']));
+        $identifier = trim((string) ($_POST['identifier'] ?? ''));
+        $password   = (string) ($_POST['password'] ?? '');
+
+        $rl = login_rate_limit_check($identifier);
+        if (!$rl['allowed']) {
+            http_response_code(429);
+            header('Retry-After: ' . $rl['retry_after']);
+            $mins = (int) ceil($rl['retry_after'] / 60);
+            $error = "Too many failed login attempts. Please try again in {$mins} minute(s).";
+        } else {
+            try {
+                $result = attempt_login($identifier, $password);
+                if ($result['ok'] && isset($result['user'])) {
+                    login_rate_limit_clear($identifier);
+                    redirect(role_dashboard_path((string) $result['user']['role']));
+                }
+                login_rate_limit_record_failure($identifier);
+                $error = $result['error'] ?? 'Authentication failed.';
+            } catch (Throwable $e) {
+                error_log('[OBE360 Login Error] ' . $e->getMessage());
+                $error = 'Authentication service is temporarily unavailable. Please verify database connectivity.';
             }
-            login_rate_limit_record_failure($identifier);
-            $error = $result['error'] ?? 'Authentication failed.';
-        } catch (Throwable $e) {
-            error_log('[OBE360 Login Error] ' . $e->getMessage());
-            $error = 'Authentication service is temporarily unavailable. Please verify database connectivity.';
         }
     }
 }
